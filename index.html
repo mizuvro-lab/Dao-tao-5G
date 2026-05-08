@@ -1,60 +1,266 @@
+
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đào tạo 5G Core Network - Viettel Networks</title>
+    <title>Landing Page - 5G Core Training - Viettel Networks</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        viettelRed: '#E30613',
-                        viettelBlack: '#0A0A0A',
-                        gray1: '#333333',
-                        gray2: '#757575',
-                    },
-                    fontFamily: {
-                        sans: ['Roboto', 'sans-serif'],
-                        heading: ['Roboto', 'sans-serif'], // Thay thế cho FS Magistral
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
-        .marquee { white-space: nowrap; overflow: hidden; position: relative; }
-        .marquee div { display: inline-block; padding-left: 100%; animation: marquee 15s linear infinite; }
-        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+        :root {
+            --viettel-red: #E30613;
+            --viettel-black: #0A0A0A;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-viettel-red { background-color: var(--viettel-red); }
+        .text-viettel-red { color: var(--viettel-red); }
+        .border-viettel-red { border-color: var(--viettel-red); }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .marquee p {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
     </style>
 </head>
-<body class="bg-white text-viettelBlack font-sans">
+<body class="bg-white text-gray-900">
 
-    <nav class="fixed top-0 w-full bg-viettelBlack/90 backdrop-blur-sm z-50 py-4 px-6 md:px-12 flex justify-between items-center">
-        <div class="flex items-center space-x-2">
-            <div class="text-white font-bold text-xl uppercase tracking-wider italic">Viettel <span class="text-viettelRed">Networks</span></div>
-        </div>
-        <div class="hidden md:flex space-x-8 text-white font-medium uppercase text-sm">
-            <a href="#intro" class="hover:text-viettelRed transition">Giới thiệu</a>
-            <a href="#content" class="hover:text-viettelRed transition">Nội dung</a>
-            <a href="#mentors" class="hover:text-viettelRed transition">Giảng viên</a>
-            <a href="#register" class="hover:text-viettelRed transition text-viettelRed border border-viettelRed px-4 py-1 rounded">Đăng ký ngay</a>
+    <!-- Section 1: Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#0A0A0A]/95 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-white font-bold text-xl tracking-tighter italic">VIETTEL <span class="text-[#E30613]">NETWORKS</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest text-gray-300">
+                <a href="#intro" class="hover:text-[#E30613] transition">Giới thiệu</a>
+                <a href="#roadmap" class="hover:text-[#E30613] transition">Nội dung</a>
+                <a href="#instructors" class="hover:text-[#E30613] transition">Giảng viên</a>
+                <a href="#register" class="bg-[#E30613] text-white px-5 py-2 rounded-sm hover:bg-red-700 transition font-bold">Đăng ký ngay</a>
+            </div>
         </div>
     </nav>
 
-    <section class="relative h-screen flex items-center justify-center bg-viettelBlack text-white pt-16 overflow-hidden">
-        <div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center"></div>
-        <div class="relative z-10 text-center px-4 max-w-5xl">
-            <h1 class="text-3xl md:text-6xl font-bold uppercase mb-6 leading-tight">LÀM CHỦ CÔNG NGHỆ 5G CORE:<br><span class="text-viettelRed">TỪ LÝ THUYẾT ĐẾN VẬN HÀNH THỰC TẾ</span></h1>
-            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">Chương trình đào tạo nội bộ chuyên sâu về kiến trúc và kỹ thuật mạng lõi thế hệ mới theo tiêu chuẩn 3GPP.</p>
-            <a href="#register" class="bg-viettelRed hover:bg-red-700 text-white font-bold py-4 px-10 rounded-full text-lg uppercase transition-all transform hover:scale-105 inline-block">Đăng ký tham gia ngay</a>
+    <!-- Section 2: Hero Section -->
+    <header class="relative h-screen flex items-center justify-center bg-[#0A0A0A] overflow-hidden">
+        <div class="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070')] bg-cover bg-center"></div>
+        <div class="relative z-10 text-center px-6 max-w-5xl">
+            <h1 class="text-4xl md:text-7xl font-black text-white leading-tight mb-6 uppercase">
+                Làm chủ công nghệ <span class="text-[#E30613]">5G Core</span><br>
+                <span class="text-2xl md:text-5xl font-light">Từ lý thuyết đến vận hành thực tế</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-3xl mx-auto font-light leading-relaxed">
+                Chương trình đào tạo nội bộ chuyên sâu về kiến trúc và kỹ thuật mạng lõi thế hệ mới theo tiêu chuẩn 3GPP dành riêng cho CBCNV Viettel Networks.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#register" class="bg-[#E30613] text-white font-bold py-4 px-10 text-lg uppercase tracking-wider hover:bg-red-700 transition-all transform hover:scale-105 shadow-xl">Đăng ký tham gia ngay</a>
+                <a href="#intro" class="border border-gray-600 text-white font-bold py-4 px-10 text-lg uppercase tracking-wider hover:bg-white hover:text-black transition-all">Tìm hiểu thêm</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 3: Social Proof (Marquee) -->
+    <div class="bg-gray-100 py-4 border-y border-gray-200 marquee">
+        <p class="text-[#333333] font-bold text-sm uppercase tracking-widest italic">
+            Đào tạo chuyên sâu dành riêng cho CBCNV khối Hạ tầng & Vận hành mạng lưới Viettel — Cập nhật xu hướng Network Slicing, MEC và Cloud-native — Hạn cuối đăng ký: 20/05/2026 — 
+        </p>
+    </div>
+
+    <!-- Section 4: Lợi ích & Đối tượng -->
+    <section id="intro" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-3xl font-bold uppercase mb-8 border-l-4 border-[#E30613] pl-4">Giới thiệu khóa học</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Khóa học được thiết kế nhằm trang bị kiến thức toàn diện về kiến trúc 5GC theo tiêu chuẩn 3GPP. Học viên sẽ được hướng dẫn trực tiếp các kỹ năng khai thác, vận hành và xử lý lỗi trên hệ thống thực tế.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 border-l-2 border-[#E30613]">
+                        <h4 class="font-bold text-[#E30613] mb-1">08:30 – 17:00</h4>
+                        <p class="text-xs text-gray-500 uppercase">22/05/2026</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 border-l-2 border-[#E30613]">
+                        <h4 class="font-bold text-[#E30613] mb-1">Tầng 10</h4>
+                        <p class="text-xs text-gray-500 uppercase">Phòng Lab Công nghệ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 p-10 rounded-lg shadow-sm border border-gray-100">
+                <h3 class="font-bold text-xl mb-6 uppercase text-[#0A0A0A]">Đối tượng tham gia</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-[#E30613] mr-3 font-bold">✓</span>
+                        <p class="text-gray-700">CBCNV kỹ thuật khối Hạ tầng, Vận hành khai thác mạng lưới (đáp ứng KNL).</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#E30613] mr-3 font-bold">✓</span>
+                        <p class="text-gray-700">Kỹ sư giải pháp, quy hoạch mạng lưới muốn tìm hiểu sâu về các tính năng 5G.</p>
+                    </li>
+                    <li class="mt-6 pt-6 border-t border-gray-200">
+                        <p class="text-sm font-bold text-gray-500 uppercase mb-2 italic">Yêu cầu đầu vào:</p>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">Đã có kiến thức cơ bản về mạng 4G LTE và kỹ năng sử dụng Linux cơ bản.</p>
+                    </li>
+                </ul>
+            </div>
         </div>
     </section>
 
-    <div class="bg-gray-100 py-6 border-y border-gray-200">
-        <div class="marquee font-medium text-gray1 uppercase tracking-widest text-sm">
-            <div>Đào tạo chuyên sâu dành riêng cho CBCNV khối Hạ tầng & Vận hành mạng lưới Viettel — Nâng tầm năng lực mạng lõi 5G — </div>
+    <!-- Section 5: Lộ trình đào tạo -->
+    <section id="roadmap" class="py-24 bg-[#0A0A0A] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold uppercase text-center mb-20 tracking-widest"><span class="text-[#E30613]">Nội dung</span> Chương trình</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Part 1 -->
+                <div class="p-8 border border-gray-800 bg-zinc-900 rounded-sm">
+                    <div class="text-[#E30613] text-4xl font-bold mb-6 italic opacity-50">01</div>
+                    <h3 class="text-xl font-bold uppercase mb-4 text-white">Kiến trúc 5G Core</h3>
+                    <ul class="text-gray-400 text-sm space-y-3">
+                        <li>• Phân tích NSA/SA theo 3GPP</li>
+                        <li>• Khám phá các NF: AMF, SMF, UPF...</li>
+                        <li>• Luồng bản tin Registration & PDU Session</li>
+                        <li>• Quy chuẩn cấu hình đặc thù Viettel</li>
+                    </ul>
+                </div>
+                <!-- Part 2 -->
+                <div class="p-8 border border-gray-800 bg-zinc-900 rounded-sm">
+                    <div class="text-[#E30613] text-4xl font-bold mb-6 italic opacity-50">02</div>
+                    <h3 class="text-xl font-bold uppercase mb-4 text-white">Kỹ thuật Nâng cao</h3>
+                    <ul class="text-gray-400 text-sm space-y-3">
+                        <li>• Triển khai với Container & K8s</li>
+                        <li>• Quy trình xây dựng Microservice NF</li>
+                        <li>• Network Slicing chuyên sâu</li>
+                        <li>• Khởi tạo eMBB, URLLC, mMTC Slice</li>
+                    </ul>
+                </div>
+                <!-- Part 3 -->
+                <div class="p-8 border border-gray-800 bg-zinc-900 rounded-sm">
+                    <div class="text-[#E30613] text-4xl font-bold mb-6 italic opacity-50">03</div>
+                    <h3 class="text-xl font-bold uppercase mb-4 text-white">Vận hành & Dự báo</h3>
+                    <ul class="text-gray-400 text-sm space-y-3">
+                        <li>• Kỹ thuật phân tích Log & Trace N1-N4</li>
+                        <li>• Sử dụng công cụ AI phân tích cảnh báo</li>
+                        <li>• Dự báo lỗi tiềm ẩn trên mạng lưới</li>
+                        <li>• Thực hành trực tiếp trên hệ Lab</li>
+                    </ul>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Section 6: Giảng viên -->
+    <section id="instructors" class="py-24 px-6 max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold uppercase text-center mb-16">Người hướng dẫn</h2>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div class="flex items-center p-6 bg-white border border-gray-100 rounded-xl shadow-lg hover:border-[#E30613] transition">
+                <div class="w-24 h-24 bg-gray-200 rounded-full overflow-hidden mr-6 shrink-0">
+                    <img src="https://via.placeholder.com/150" alt="Mentor A">
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-[#0A0A0A]">Đ/c Nguyễn Văn A</h4>
+                    <p class="text-[#E30613] font-bold text-xs uppercase tracking-widest mb-1">Chuyên gia trưởng</p>
+                    <p class="text-gray-500 text-sm">Trung tâm Core Network</p>
+                </div>
+            </div>
+            <div class="flex items-center p-6 bg-white border border-gray-100 rounded-xl shadow-lg hover:border-[#E30613] transition">
+                <div class="w-24 h-24 bg-gray-200 rounded-full overflow-hidden mr-6 shrink-0">
+                    <img src="https://via.placeholder.com/150" alt="Mentor B">
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-[#0A0A0A]">Đ/c Trần Thị B</h4>
+                    <p class="text-[#E30613] font-bold text-xs uppercase tracking-widest mb-1">Kỹ sư cấp cao</p>
+                    <p class="text-gray-500 text-sm">Phòng Kỹ thuật Hạ tầng</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Đặc quyền & Đầu ra -->
+    <section class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+            <div class="bg-white p-8 border-t-4 border-[#E30613] shadow-sm">
+                <h3 class="text-xl font-bold uppercase mb-6 flex items-center">
+                    <span class="mr-3">🎓</span> Yêu cầu đầu ra
+                </h3>
+                <p class="text-gray-600 mb-6 font-bold italic text-sm">Điểm đạt tối thiểu: 7/10 điểm qua hệ thống giả lập.</p>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="font-medium text-gray-700">Thiết lập luồng PDU Session trên môi trường Lab</span>
+                            <span class="font-bold text-[#E30613]">Max 7đ</span>
+                        </div>
+                        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-[#E30613] h-full w-[70%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="font-medium text-gray-700">Cấu hình thành công 01 Network Slice</span>
+                            <span class="font-bold text-[#E30613]">Max 3đ</span>
+                        </div>
+                        <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gray-400 h-full w-[30%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-[#0A0A0A] p-8 text-white shadow-xl">
+                <h3 class="text-xl font-bold uppercase mb-6 flex items-center">
+                    <span class="mr-3 text-[#E30613]">🎁</span> Quyền lợi học viên
+                </h3>
+                <ul class="space-y-4 text-sm text-gray-300">
+                    <li class="flex items-center"><span class="text-[#E30613] mr-3 font-bold">✔</span> Cấp chứng chỉ hoàn thành khóa đào tạo chuyên sâu</li>
+                    <li class="flex items-center"><span class="text-[#E30613] mr-3 font-bold">✔</span> Bộ tài liệu bài giảng & Video hướng dẫn thực hành chi tiết</li>
+                    <li class="flex items-center"><span class="text-[#E30613] mr-3 font-bold">✔</span> Tặng Tool hỗ trợ phân tích bản tin 5G & danh mục CMD</li>
+                    <li class="flex items-center"><span class="text-[#E30613] mr-3 font-bold">✔</span> Tài liệu mở rộng về lộ trình nâng cấp 6G và AI Core</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Final CTA -->
+    <section id="register" class="py-32 bg-[#E30613] text-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-5xl font-black uppercase mb-6 italic tracking-tighter">Nâng tầm năng lực mạng lõi Viettel!</h2>
+            <p class="text-xl opacity-90 mb-12 max-w-2xl mx-auto">Hạn cuối đăng ký ngày 20/05/2026. Hãy trở thành những kỹ sư tiên phong làm chủ 5G Core.</p>
+            
+            <a href="mailto:minhmn@viettel.com.vn" class="inline-block bg-white text-[#E30613] font-bold py-6 px-16 text-2xl uppercase shadow-2xl hover:bg-[#0A0A0A] hover:text-white transition-all transform hover:scale-105">
+                Đăng ký ngay
+            </a>
+            
+            <div class="mt-12 text-sm uppercase tracking-widest font-bold border-t border-white/20 pt-8 inline-block">
+                Địa điểm: Tầng 10, Tòa nhà Viettel
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Footer -->
+    <footer class="bg-[#0A0A0A] text-gray-500 py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-end">
+            <div>
+                <div class="text-white font-bold text-3xl tracking-tighter italic mb-6">VIETTEL <span class="text-[#E30613]">NETWORKS</span></div>
+                <p class="text-sm max-w-md leading-relaxed">
+                    Đầu mối liên hệ: <strong>Đ/c Mai Ngọc Minh</strong> – Phòng Nhân sự - VTNet.<br>
+                    ĐT: 0989 208 017 | Email: minhmn@viettel.com.vn
+                </p>
+            </div>
+            <div class="md:text-right space-y-2">
+                <p class="text-white text-sm font-bold uppercase tracking-widest italic mb-4">Kết nối tri thức - Vững bước 5G</p>
+                <p class="text-xs pt-6">© 2026 Viettel Network. Lưu hành nội bộ.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
